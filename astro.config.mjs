@@ -11,6 +11,9 @@ import rehypeSectionNumbers from './src/plugins/rehype-section-numbers.mjs';
 // https://astro.build/config
 export default defineConfig({
     site: 'https://towerofhanoi.it',
+    build: {
+        assets: 'assets',
+    },
     integrations: [mdx(), sitemap(), metaTags()],
     markdown: {
         shikiConfig: {
