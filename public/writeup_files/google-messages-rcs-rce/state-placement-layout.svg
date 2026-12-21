@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 266" width="1100" height="266" role="img" aria-labelledby="t d">
+<title id="t">The two adjacent 0xb0-byte Scudo blocks holding the TensorFlow output and the operator state</title>
+<desc id="d">Two adjacent 0xb0-byte Scudo blocks, drawn to scale. The first, source block holds 0x10 bytes of Scudo metadata, then a 0xa0-byte user allocation made of 0x30 bytes of other data, the 96-byte (0x60) TensorFlow UINT8 output, and 0x10 remaining bytes. The second, target block holds 0x10 bytes of Scudo metadata, then the 0xa0-byte STRING_PROJECTION operator-state object: an 8-byte vtable pointer, other fields, two 4-byte loop-control fields at object offsets +0x28 and +0x2c, and more other fields. The target object starts 0x80 bytes after the vulnerable output starts: 0x60 output bytes, 0x10 remaining bytes and 0x10 bytes of metadata.</desc>
+<rect x="0.0" y="0.0" width="1100.0" height="266.0" fill="#171717" stroke="none" stroke-width="1"/>
+<text x="300.0" y="24.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="14" fill="#e9e9e9" text-anchor="middle" font-weight="600">Source heap block</text>
+<text x="300.0" y="42.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal">contains the vulnerable TensorFlow output</text>
+<text x="800.0" y="24.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="14" fill="#e9e9e9" text-anchor="middle" font-weight="600">Target heap block</text>
+<text x="800.0" y="42.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal">contains the live STRING_PROJECTION C++ operator-state object</text>
+<rect x="50.0" y="118.0" width="45.5" height="96.0" fill="#2a2a2a" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="95.5" y="118.0" width="136.4" height="96.0" fill="#1d1d1d" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="231.8" y="118.0" width="272.7" height="96.0" fill="#fea819" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="504.5" y="118.0" width="45.5" height="96.0" fill="#1d1d1d" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="550.0" y="118.0" width="45.5" height="96.0" fill="#2a2a2a" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="595.5" y="118.0" width="22.7" height="96.0" fill="#fea819" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="618.2" y="118.0" width="90.9" height="96.0" fill="#1d1d1d" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="709.1" y="118.0" width="11.4" height="96.0" fill="#fea819" stroke="#fea819" stroke-width="1"/>
+<rect x="720.5" y="118.0" width="11.4" height="96.0" fill="#fea819" stroke="#fea819" stroke-width="1"/>
+<line x1="720.5" y1="119.0" x2="720.5" y2="213.0" stroke="#171717" stroke-width="1.5"/>
+<rect x="731.8" y="118.0" width="318.2" height="96.0" fill="#1d1d1d" stroke="#3a3a3a" stroke-width="1"/>
+<rect x="50.0" y="118.0" width="500.0" height="96.0" fill="none" stroke="#e9e9e9" stroke-width="2"/>
+<rect x="550.0" y="118.0" width="500.0" height="96.0" fill="none" stroke="#e9e9e9" stroke-width="2"/>
+<text x="163.6" y="161.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13" fill="#a8a8a8" text-anchor="middle" font-weight="normal">...</text>
+<text x="163.6" y="182.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal">0x30 bytes</text>
+<text x="368.2" y="161.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13" fill="#171717" text-anchor="middle" font-weight="600">UINT8 output</text>
+<text x="368.2" y="182.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#171717" text-anchor="middle" font-weight="600">0x60 · 96 bytes</text>
+<text x="663.6" y="161.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13" fill="#a8a8a8" text-anchor="middle" font-weight="normal">...</text>
+<text x="663.6" y="182.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal">0x20 bytes</text>
+<text x="890.9" y="161.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13" fill="#a8a8a8" text-anchor="middle" font-weight="normal">...</text>
+<text x="890.9" y="182.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal">0x70 bytes</text>
+<text x="65.7" y="166.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="11" fill="#a8a8a8" text-anchor="middle" transform="rotate(-90 65.7 166.0)">Scudo</text>
+<text x="76.7" y="166.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="11" fill="#a8a8a8" text-anchor="middle" transform="rotate(-90 76.7 166.0)">metadata</text>
+<text x="87.7" y="166.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="11" fill="#a8a8a8" text-anchor="middle" transform="rotate(-90 87.7 166.0)">0x10</text>
+<text x="565.7" y="166.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="11" fill="#a8a8a8" text-anchor="middle" transform="rotate(-90 565.7 166.0)">Scudo</text>
+<text x="576.7" y="166.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="11" fill="#a8a8a8" text-anchor="middle" transform="rotate(-90 576.7 166.0)">metadata</text>
+<text x="587.7" y="166.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="11" fill="#a8a8a8" text-anchor="middle" transform="rotate(-90 587.7 166.0)">0x10</text>
+<text x="527.3" y="161.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13" fill="#a8a8a8" text-anchor="middle" font-weight="normal">...</text>
+<text x="527.3" y="182.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal">0x10</text>
+<line x1="231.8" y1="102.0" x2="231.8" y2="110.0" stroke="#e9e9e9" stroke-width="1.5"/>
+<path d="M226.8,109 L236.8,109 L231.8,117 z" fill="#e9e9e9"/>
+<text x="231.8" y="96.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#e9e9e9" text-anchor="middle" font-weight="600">vulnerable output starts</text>
+<line x1="595.5" y1="102.0" x2="595.5" y2="110.0" stroke="#e9e9e9" stroke-width="1.5"/>
+<path d="M590.5,109 L600.5,109 L595.5,117 z" fill="#e9e9e9"/>
+<text x="595.5" y="96.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#e9e9e9" text-anchor="middle" font-weight="600">target object starts</text>
+<line x1="231.8" y1="70.0" x2="595.5" y2="70.0" stroke="#a8a8a8" stroke-width="1"/>
+<line x1="231.8" y1="65.0" x2="231.8" y2="75.0" stroke="#a8a8a8" stroke-width="1"/>
+<line x1="595.5" y1="65.0" x2="595.5" y2="75.0" stroke="#a8a8a8" stroke-width="1"/>
+<text x="413.6" y="64.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13" fill="#e9e9e9" text-anchor="middle" font-weight="600">0x80</text>
+<line x1="606.8" y1="216.0" x2="606.8" y2="235.0" stroke="#fea819" stroke-width="1"/>
+<text x="600.8" y="248.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#fea819" text-anchor="start" font-weight="normal">vtable pointer</text>
+<line x1="720.5" y1="216.0" x2="720.5" y2="235.0" stroke="#fea819" stroke-width="1"/>
+<text x="714.5" y="248.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#fea819" text-anchor="start" font-weight="normal">loop-control fields  +0x28, +0x2c</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 802" width="600" height="802" role="img" aria-labelledby="t d">
+<title id="t">Normal destination-classification flow in Google Messages</title>
+<desc id="d">An incoming message from a non-contact sender passes the sender number to Moirai, which runs destination classification with role 6103366989018783298. Using the package name and role ID, MDD reads two SharedPreferences records from app-private storage: groups.xml, which maps the role to its components, and shared_files.xml, which maps each component to its local file. The local component file comes from files/datadownload in app-private storage. The file and its component type go to Tartarus, in libtartarus_core.so, which dispatches the two component types followed in this post: type 1 to TinyScheme and type 2 to TensorFlow Lite. Both paths produce a classification result returned to Google Messages.</desc>
+<rect width="600" height="802" fill="#171717"/>
+<path d="M102,56 h76 a12,12 0 0 1 12,12 v32 a12,12 0 0 1 -12,12 h-46 l-18,15 v-15 h-12 a12,12 0 0 1 -12,-12 v-32 a12,12 0 0 1 12,-12 z" fill="#1f1f1f" stroke="#fea819" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M114,74 h52" fill="none" stroke="#a8a8a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M114,88 h40" fill="none" stroke="#a8a8a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="182" cy="54" r="15" fill="#171717" stroke="#fea819" stroke-width="2"/>
+<text x="182" y="60" font-family="'Inter','DejaVu Sans',sans-serif" font-size="17" fill="#fea819" font-weight="bold" text-anchor="middle">?</text>
+<text x="140" y="146" font-family="'Inter','DejaVu Sans',sans-serif" font-size="20" fill="#ececec" font-weight="bold" text-anchor="middle">incoming message</text>
+<text x="140" y="168" font-family="'Inter','DejaVu Sans',sans-serif" font-size="15" fill="#a8a8a8" font-weight="normal" text-anchor="middle">non-contact sender</text>
+<path d="M222,82 L384,82" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M375,76 L384,82 L375,88" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="302.0" y="68" font-family="'Inter','DejaVu Sans',sans-serif" font-size="15" fill="#a8a8a8" font-weight="normal" text-anchor="middle">sender number</text>
+<path d="M440,44 L472,56 V84 Q472,108 440,122 Q408,108 408,84 V56 Z" fill="#1f1f1f" stroke="#fea819" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M426,70 h14 l12,12 l-12,12 h-14 z" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="433" cy="82" r="2.6" fill="#fea819"/>
+<text x="440" y="146" font-family="'Inter','DejaVu Sans',sans-serif" font-size="20" fill="#ececec" font-weight="bold" text-anchor="middle">Moirai</text>
+<text x="440" y="168" font-family="'Inter','DejaVu Sans',sans-serif" font-size="15" fill="#a8a8a8" font-weight="normal" text-anchor="middle">destination classification</text>
+<text x="440" y="188" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13.5" fill="#a8a8a8" font-weight="normal" text-anchor="middle">role 6103366989018783298</text>
+<rect x="20" y="232" width="560" height="222" rx="18" fill="#fea819" fill-opacity="0.045" stroke="#fea819" stroke-opacity="0.25" stroke-width="1.2"/>
+<text x="326" y="268" font-family="'Inter','DejaVu Sans',sans-serif" text-anchor="start"><tspan font-size="20" font-weight="bold" fill="#ececec">MDD</tspan><tspan dx="9" font-size="15" fill="#a8a8a8">component resolution</tspan></text>
+<path d="M287.4,252.1 a12.6,4.5 0 1 0 25.2,0 a12.6,4.5 0 1 0 -25.2,0 v19.8 a12.6,4.5 0 0 0 25.2,0 v-19.8" fill="none" stroke="#fea819" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M287.4,262 a12.6,4.5 0 0 0 25.2,0" fill="none" stroke="#fea819" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M440,196 L440,216 Q440,226 430,226 L56,226 Q46,226 46,236 L46,342 Q46,352 56,352 L98,352" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M89,346 L98,352 L89,358" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="420" y="218" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13.5" fill="#a8a8a8" font-weight="normal" text-anchor="end">package + role ID</text>
+<path d="M106,324 h30 l14,14 v42 h-44 z" fill="#1f1f1f" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M136,324 v14 h14" fill="none" stroke="#fea819" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="128" y="364" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13" fill="#fea819" font-weight="bold" text-anchor="middle">xml</text>
+<path d="M278,324 h30 l14,14 v42 h-44 z" fill="#1f1f1f" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M308,324 v14 h14" fill="none" stroke="#fea819" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="364" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13" fill="#fea819" font-weight="bold" text-anchor="middle">xml</text>
+<path d="M442,340 v-6 a4,4 0 0 1 4,-4 h16 l7,7 h29 a4,4 0 0 1 4,4 v32 a4,4 0 0 1 -4,4 h-52 a4,4 0 0 1 -4,-4 z" fill="#1f1f1f" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M466,354 h14 l6,6 v14 h-20 z" fill="none" stroke="#a8a8a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98,312 v-6 h232 v6" fill="none" stroke="#a8a8a8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="146.0" y="295" width="136" height="20" fill="#171717" fill-opacity="0"/>
+<text x="214.0" y="300" font-family="'Inter','DejaVu Sans',sans-serif" font-size="14" fill="#a8a8a8" font-weight="bold" text-anchor="middle">SharedPreferences</text>
+<path d="M158,352 L270,352" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M261,346 L270,352 L261,358" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330,352 L434,352" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425,346 L434,352 L425,358" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="128" y="402" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="15" fill="#ececec" font-weight="normal" text-anchor="middle">groups.xml</text>
+<text x="128" y="422" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13.5" fill="#a8a8a8" font-weight="normal" text-anchor="middle">role → components</text>
+<text x="300" y="402" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="15" fill="#ececec" font-weight="normal" text-anchor="middle">shared_files.xml</text>
+<text x="300" y="422" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13.5" fill="#a8a8a8" font-weight="normal" text-anchor="middle">component → file</text>
+<text x="472" y="402" font-family="'Inter','DejaVu Sans',sans-serif" font-size="15" fill="#ececec" font-weight="normal" text-anchor="middle">local component</text>
+<text x="472" y="422" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13.5" fill="#a8a8a8" font-weight="normal" text-anchor="middle">files/datadownload/…</text>
+<rect x="20" y="500" width="560" height="180" rx="18" fill="#fea819" fill-opacity="0.045" stroke="#fea819" stroke-opacity="0.25" stroke-width="1.2"/>
+<path d="M472,432 L472,484 Q472,494 462,494 L122,494 Q112,494 112,504 L112,530" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106,521 L112,530 L118,521" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="452" y="486" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13.5" fill="#a8a8a8" font-weight="normal" text-anchor="end">file + component type</text>
+<path d="M145.6,572.6 L153.8,573.8 L153.8,582.2 L145.6,583.4 L142.3,593.3 L148.3,599.2 L143.3,606.0 L136.0,602.1 L127.5,608.2 L128.9,616.4 L120.9,619.0 L117.2,611.6 L106.8,611.6 L103.1,619.0 L95.1,616.4 L96.5,608.2 L88.0,602.1 L80.7,606.0 L75.7,599.2 L81.7,593.3 L78.4,583.4 L70.2,582.2 L70.2,573.8 L78.4,572.6 L81.7,562.7 L75.7,556.8 L80.7,550.0 L88.0,553.9 L96.5,547.8 L95.1,539.6 L103.1,537.0 L106.8,544.4 L117.2,544.4 L120.9,537.0 L128.9,539.6 L127.5,547.8 L136.0,553.9 L143.3,550.0 L148.3,556.8 L142.3,562.7 Z" fill="#1f1f1f" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="112" cy="578" r="13" fill="#171717" stroke="#fea819" stroke-width="2.2"/>
+<text x="112" y="644" font-family="'Inter','DejaVu Sans',sans-serif" font-size="20" fill="#ececec" font-weight="bold" text-anchor="middle">Tartarus</text>
+<text x="112" y="664" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13" fill="#a8a8a8" font-weight="normal" text-anchor="middle">libtartarus_core.so</text>
+<text x="224" y="634" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13.5" fill="#a8a8a8" font-weight="normal" text-anchor="middle">types used</text>
+<text x="224" y="650" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13.5" fill="#a8a8a8" font-weight="normal" text-anchor="middle">in this post</text>
+<path d="M158,578 L206,578" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206,578 Q228,578 228,556 Q228,532 262,532" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M253,526 L262,532 L253,538" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206,578 Q228,578 228,600 Q228,612 259,612" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250,606 L259,612 L250,618" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M272,508 h28 l12,12 v36 h-40 z" fill="#1f1f1f" stroke="#a8a8a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="292" y="542" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="16" fill="#ececec" font-weight="bold" text-anchor="middle">(λ)</text>
+<text x="334" y="527" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="14" fill="#fea819" font-weight="bold" text-anchor="start">type 1</text>
+<text x="334" y="547" font-family="'Inter','DejaVu Sans',sans-serif" font-size="17" fill="#ececec" font-weight="bold" text-anchor="start">TinyScheme</text>
+<path d="M274,600 L292,594" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274,600 L292,612" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274,600 L292,630" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274,624 L292,594" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274,624 L292,612" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274,624 L292,630" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292,594 L310,604" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292,594 L310,620" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292,612 L310,604" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292,612 L310,620" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292,630 L310,604" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M292,630 L310,620" fill="none" stroke="#5a5a5a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="274" cy="600" r="5" fill="#1f1f1f" stroke="#a8a8a8" stroke-width="1.8"/>
+<circle cx="274" cy="624" r="5" fill="#1f1f1f" stroke="#a8a8a8" stroke-width="1.8"/>
+<circle cx="292" cy="594" r="5" fill="#1f1f1f" stroke="#a8a8a8" stroke-width="1.8"/>
+<circle cx="292" cy="612" r="5" fill="#1f1f1f" stroke="#a8a8a8" stroke-width="1.8"/>
+<circle cx="292" cy="630" r="5" fill="#1f1f1f" stroke="#a8a8a8" stroke-width="1.8"/>
+<circle cx="310" cy="604" r="5" fill="#1f1f1f" stroke="#a8a8a8" stroke-width="1.8"/>
+<circle cx="310" cy="620" r="5" fill="#1f1f1f" stroke="#a8a8a8" stroke-width="1.8"/>
+<text x="334" y="607" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="14" fill="#fea819" font-weight="bold" text-anchor="start">type 2</text>
+<text x="334" y="627" font-family="'Inter','DejaVu Sans',sans-serif" font-size="17" fill="#ececec" font-weight="bold" text-anchor="start">TensorFlow Lite</text>
+<path d="M560,572 L560,740 Q560,752 548,752 L462.0,752" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M461.0,746 L452.0,752 L461.0,758" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M504,532 H548 Q560,532 560,544 V600 Q560,612 548,612 H504" fill="none" stroke="#fea819" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="420.0" cy="752" r="30" fill="#1f1f1f" stroke="#fea819" stroke-width="2.4"/>
+<path d="M407.0,753 l9,9 l18,-20" fill="none" stroke="#fea819" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="374.0" y="750" font-family="'Inter','DejaVu Sans',sans-serif" font-size="20" fill="#ececec" font-weight="bold" text-anchor="end">classification result</text>
+<text x="374.0" y="772" font-family="'Inter','DejaVu Sans',sans-serif" font-size="15" fill="#a8a8a8" font-weight="normal" text-anchor="end">returned to Messages</text>
+</svg>

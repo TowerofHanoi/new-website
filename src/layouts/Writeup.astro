@@ -4,20 +4,42 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import ExploitNavigator from '../components/ExploitNavigator.astro';
+import AnimatedExploitChain from '../components/AnimatedExploitChain.astro';
 import "remark-github-blockquote-alert/alert.css";
 type Props = CollectionEntry<'writeups'>['data'];
 
-const { title, description, author, pubDate, updatedDate, heroImage } = Astro.props;
+const {
+	title,
+	description,
+	author,
+	authorUrl,
+	authorXUrl,
+	authorLinkedInUrl,
+	exploitNavigation,
+	pubDate,
+	updatedDate,
+	heroImage,
+} = Astro.props;
 ---
 
 <html lang="en">
 	<head>
 		<BaseHead title={title} description={description} image={heroImage} />
 		<style>
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+			}
 			main {
-				width: calc(100% - 2em);
+				width: 100%;
 				max-width: 100%;
 				margin: 0;
+				padding-inline: 1em;
+			}
+			article {
+				min-width: 0;
 			}
 			.hero-image {
 				width: 100%;
@@ -30,9 +52,10 @@ const { title, description, author, pubDate, updatedDate, heroImage } = Astro.pr
 			}
 			.prose {
 				width: 75%;
-				max-width: calc(100% - 2em);
+				max-width: 62rem;
 				margin: auto;
 				padding: 1em;
+				min-width: 0;
 				color: rgb(var(--gray-dark));
 			}
 			.title {
@@ -44,6 +67,42 @@ const { title, description, author, pubDate, updatedDate, heroImage } = Astro.pr
 			.title h1 {
 				margin: 0 0 0.5em 0;
 			}
+			.author-line {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				align-items: center;
+				gap: 0.42em;
+				margin: 0;
+			}
+			.author-socials {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.32em;
+				margin-inline-start: 0.12em;
+			}
+			.author-socials a {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 1.35em;
+				height: 1.35em;
+				border-radius: 0.22em;
+				color: rgb(var(--gray));
+				text-decoration: none;
+			}
+			.author-socials a:hover {
+				color: var(--accent);
+			}
+			.author-socials a:focus-visible {
+				outline: 2px solid var(--accent);
+				outline-offset: 2px;
+			}
+			.author-socials svg {
+				width: 0.9em;
+				height: 0.9em;
+				fill: currentColor;
+			}
 			.date {
 				margin-bottom: 0.5em;
 				color: rgb(var(--gray));
@@ -51,12 +110,543 @@ const { title, description, author, pubDate, updatedDate, heroImage } = Astro.pr
 			.last-updated-on {
 				font-style: italic;
 			}
+			.prose :global(h1),
+			.prose :global(h2),
+			.prose :global(h3),
+			.prose :global(h4) {
+				overflow-wrap: anywhere;
+			}
+			.prose :global(h2[id]),
+			.prose :global(h3[id]),
+			.prose :global(h4[id]) {
+				scroll-margin-top: 4.5rem;
+			}
+			.prose :global(.section-number) {
+				display: inline-block;
+				margin-inline-end: 0.5em;
+				color: #a8a8a8;
+				font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+				font-size: 0.72em;
+				font-weight: 600;
+				letter-spacing: 0.02em;
+				vertical-align: 0.08em;
+				white-space: nowrap;
+			}
+			.prose :global(.section-number-stage) {
+				color: var(--accent);
+				font-size: 0.9em;
+				font-weight: 700;
+			}
+			.prose :global(pre) {
+				display: block;
+				box-sizing: border-box;
+				width: 100%;
+				max-width: 100%;
+				min-width: 0;
+				overflow-x: auto;
+				overscroll-behavior-inline: contain;
+				-webkit-overflow-scrolling: touch;
+			}
+			.prose :global(pre > code) {
+				white-space: pre;
+			}
+			.prose :global(:not(pre) > code) {
+				overflow-wrap: anywhere;
+			}
+			.prose :global(figure) {
+				width: 100%;
+				margin: 1.75em 0;
+			}
+			@media (min-width: 1120px) {
+				main:has(> .exploit-nav) {
+					display: grid;
+					grid-template-columns: 15.5rem minmax(0, 1fr);
+					gap: 2.5rem;
+					align-items: start;
+				}
+				main:has(> .exploit-nav) > article {
+					grid-column: 2;
+				}
+				.prose :global(figure:has(> a[href$=".svg"])) {
+					width: min(65rem, calc(100vw - 20rem - 2em));
+					margin-left: 50%;
+					transform: translateX(-50%);
+				}
+				.prose :global(.animated-chain) {
+					width: min(65rem, calc(100vw - 20rem - 2em));
+					margin-left: 50%;
+					transform: translateX(-50%);
+				}
+				.prose :global(figure:has(> a[href$=".svg"]) figcaption) {
+					max-width: 62rem;
+				}
+				.prose :global(figure > a[href$=".svg"]),
+				.prose :global(figure > a[href$=".png"]) {
+					cursor: zoom-in;
+				}
+			}
+			.prose :global(figure > a) {
+				display: block;
+			}
+			.prose :global(figure img) {
+				display: block;
+				width: 100%;
+				height: auto;
+				margin: 0 auto;
+			}
+			.prose :global(figcaption) {
+				max-width: 54em;
+				margin: 0.7em auto 0;
+				font-size: 0.9em;
+				line-height: 1.35;
+			}
+			.prose :global(.stage-transition) {
+				display: flex;
+				gap: 0.9em;
+				align-items: center;
+				margin: 2.6em 0 1.4em;
+			}
+			.prose :global(.stage-transition::before),
+			.prose :global(.stage-transition::after) {
+				content: '';
+				flex: 1 1 auto;
+				height: 1px;
+				background: #2e2e2e;
+			}
+			.prose :global(.stage-transition > span) {
+				flex: 0 0 auto;
+				color: #8a8a8a;
+				font-size: 0.7em;
+				font-weight: 700;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+			}
+			.prose :global(.stage-transition > a) {
+				flex: 0 0 auto;
+				font-size: 0.8em;
+				font-weight: 600;
+				line-height: 1.3;
+				text-decoration: none;
+			}
+			.prose :global(.stage-transition-complete) {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+				row-gap: 0.55em;
+				margin-bottom: 2.2em;
+			}
+			.prose :global(.stage-transition-complete::before) {
+				grid-column: 1;
+				grid-row: 1;
+			}
+			.prose :global(.stage-transition-complete > span) {
+				grid-column: 2;
+				grid-row: 1;
+			}
+			.prose :global(.stage-transition-complete::after) {
+				grid-column: 3;
+				grid-row: 1;
+			}
+			.prose :global(.stage-transition-complete > a) {
+				grid-column: 1 / -1;
+				grid-row: 2;
+				text-align: center;
+			}
+			.prose :global(.component-header-table) {
+				width: min(100%, 34em);
+				margin: 1.5em auto;
+				border-collapse: collapse;
+				font-size: 0.95em;
+			}
+			.prose :global(.component-header-table tr) {
+				border: 0;
+				border-bottom: 1px solid #2e2e2e;
+			}
+			.prose :global(.component-header-table thead tr) {
+				border-bottom-color: var(--accent);
+			}
+			.prose :global(.component-header-table tbody tr:last-child) {
+				border-bottom: 0;
+			}
+			.prose :global(.component-header-table th),
+			.prose :global(.component-header-table td) {
+				padding: 0.5em 1.1em;
+				border: 0;
+				background: transparent;
+			}
+			.prose :global(.component-header-table th) {
+				color: #e9e9e9;
+				white-space: nowrap;
+			}
+			.prose :global(.component-header-table th:nth-child(-n + 2)),
+			.prose :global(.component-header-table td:nth-child(-n + 2)) {
+				text-align: center;
+				white-space: nowrap;
+			}
+			.prose :global(.component-header-table th:last-child),
+			.prose :global(.component-header-table td:last-child) {
+				text-align: left;
+			}
+			.prose :global(.comparison-table-scroll) {
+				width: 100%;
+				margin: 1.4em 0;
+				overflow: visible;
+			}
+			.prose :global(.comparison-table),
+			.prose :global(.comparison-table tbody),
+			.prose :global(.comparison-table tr),
+			.prose :global(.comparison-table td),
+			.prose :global(.comparison-table th) {
+				display: block;
+				min-width: 0;
+			}
+			.prose :global(.comparison-table) {
+				width: 100%;
+				margin: 0;
+				border: 0;
+				font-size: 0.9em;
+			}
+			.prose :global(.comparison-table colgroup) {
+				display: none;
+			}
+			.prose :global(.comparison-table thead) {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip: rect(0 0 0 0);
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+			.prose :global(.comparison-table tbody.phase) {
+				position: relative;
+				margin: 0 0 1.4em;
+				padding-left: 1em;
+				border-left: 2px solid rgba(254, 168, 25, 0.35);
+			}
+			.prose :global(.comparison-table tbody.phase::before) {
+				content: "";
+				position: absolute;
+				left: -6px;
+				top: 0.25em;
+				width: 10px;
+				height: 10px;
+				border-radius: 50%;
+				background: var(--accent);
+			}
+			.prose :global(.comparison-table tr.phase-head) {
+				margin: 0 0 0.55em;
+				padding: 0;
+				border: 0;
+				background: transparent;
+			}
+			.prose :global(.comparison-table tr.phase-head th) {
+				padding: 0;
+				border: 0;
+				background: transparent;
+				color: #e9e9e9;
+				font-size: 0.78em;
+				font-weight: 700;
+				letter-spacing: 0.14em;
+				text-align: left;
+				text-transform: uppercase;
+			}
+			.prose :global(.comparison-table tbody.phase tr[data-stage]) {
+				position: relative;
+				display: grid;
+				grid-template-columns: 2.6em 5.5em minmax(8.5em, 11.5em) minmax(0, 1fr);
+				grid-template-areas:
+					"stage comp comp behav"
+					"stage chg first behav";
+				column-gap: 1em;
+				row-gap: 0.25em;
+				align-content: start;
+				margin: 0 0 0.45em;
+				padding: 0.6em 0.85em;
+				border: 1px solid #333;
+				border-radius: 8px;
+				background: #1b1b1b;
+			}
+			.prose :global(.comparison-table tr[data-stage]::before) {
+				content: attr(data-stage);
+				grid-area: stage;
+				align-self: start;
+				color: var(--accent);
+				font-size: 1.25em;
+				font-weight: 700;
+				line-height: 1.1;
+				text-align: left;
+			}
+			.prose :global(.comparison-table tbody.phase tr[data-stage]:has(+ tr.stage-cont)) {
+				margin-bottom: 0;
+				border-bottom: 0;
+				border-bottom-right-radius: 0;
+				border-bottom-left-radius: 0;
+			}
+			.prose :global(.comparison-table tbody.phase tr.stage-cont) {
+				margin-top: 0;
+				padding-top: 0.5em;
+				border-top: 1px dashed #333;
+				border-top-right-radius: 0;
+				border-top-left-radius: 0;
+			}
+			.prose :global(.comparison-table tr.stage-cont::before) {
+				content: "";
+			}
+			.prose :global(.comparison-table tr.stage-cont::after),
+			.prose :global(.comparison-table tr.stage-first:has(+ tr.stage-cont)::after) {
+				content: "";
+				position: absolute;
+				left: 1.55em;
+				top: -1px;
+				bottom: -1px;
+				width: 2px;
+				background: rgba(254, 168, 25, 0.45);
+			}
+			.prose :global(.comparison-table tr.stage-first:has(+ tr.stage-cont)::after) {
+				top: 2.3em;
+			}
+			.prose :global(.comparison-table tr.stage-cont:not(:has(+ tr.stage-cont))::after) {
+				bottom: 1em;
+			}
+			.prose :global(.comparison-table td) {
+				padding: 0;
+				border: 0;
+				background: transparent;
+				text-align: left;
+				line-height: 1.33;
+			}
+			.prose :global(.comparison-table td::before) {
+				content: attr(data-label);
+				display: block;
+				margin-bottom: 0.05em;
+				color: #888;
+				font-size: 0.68em;
+				font-weight: 700;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+			}
+			.prose :global(.comparison-table td.comparison-stage) {
+				display: none;
+			}
+			.prose :global(.comparison-table td[data-label="Component"]) {
+				grid-area: comp;
+				color: #e9e9e9;
+				font-weight: 700;
+			}
+			.prose :global(.comparison-table td[data-label="Changed"]) {
+				grid-area: chg;
+			}
+			.prose :global(.comparison-table td[data-label="First changed"]) {
+				grid-area: first;
+			}
+			.prose :global(.comparison-table td[data-label="Current behavior"]) {
+				grid-area: behav;
+			}
+			.prose :global(.comparison-table td[data-label="Component"]::before),
+			.prose :global(.comparison-table td[data-label="Current behavior"]::before) {
+				content: none;
+			}
+			.prose :global(.comparison-table code) {
+				overflow-wrap: anywhere;
+			}
+			.prose :global(.reward-table-figure > a) {
+				max-width: 36rem;
+				margin: 0 auto;
+			}
+			.prose :global(.disclosure-timeline) {
+				position: relative;
+				margin: 1.4em 0 1.8em;
+				padding: 0;
+				list-style: none;
+			}
+			.prose :global(.disclosure-timeline li) {
+				position: relative;
+				display: grid;
+				grid-template-columns: 9.5em minmax(0, 1fr);
+				column-gap: 1.8em;
+				margin: 0;
+				padding: 0 0 1.05em;
+			}
+			.prose :global(.disclosure-timeline li::before) {
+				content: "";
+				position: absolute;
+				left: calc(9.5em + 0.9em - 1px);
+				top: 0.35em;
+				bottom: -0.35em;
+				width: 2px;
+				background: rgba(254, 168, 25, 0.28);
+			}
+			.prose :global(.disclosure-timeline li:last-child::before) {
+				display: none;
+			}
+			.prose :global(.disclosure-timeline li::after) {
+				content: "";
+				position: absolute;
+				left: calc(9.5em + 0.9em - 5px);
+				top: 0.38em;
+				width: 10px;
+				height: 10px;
+				border-radius: 50%;
+				background: var(--accent);
+				box-shadow: 0 0 0 3px #171717;
+			}
+			.prose :global(.disclosure-timeline time) {
+				color: #e9e9e9;
+				font-weight: 700;
+				font-variant-numeric: tabular-nums;
+				line-height: 1.35;
+				text-align: right;
+				white-space: nowrap;
+			}
+			.prose :global(.disclosure-timeline .timeline-separator) {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip: rect(0 0 0 0);
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+			.prose :global(.disclosure-timeline .timeline-event) {
+				line-height: 1.4;
+			}
+			@media (max-width: 860px) {
+				.prose {
+					width: 90%;
+					max-width: calc(100% - 1em);
+				}
+				.title h1 {
+					font-size: 2.55rem;
+					line-height: 1.08;
+				}
+				.prose :global(.comparison-table) {
+					font-size: 0.95em;
+				}
+				.prose :global(.comparison-table tbody.phase tr[data-stage]) {
+					grid-template-columns: minmax(0, 1fr);
+					grid-template-areas: "stage" "comp" "chg" "first" "behav";
+					row-gap: 0.3em;
+					padding: 0.55em 0.7em;
+				}
+				.prose :global(.comparison-table tr[data-stage]::before) {
+					font-size: 1.05em;
+				}
+				.prose :global(.comparison-table td[data-label="Current behavior"]::before) {
+					content: attr(data-label);
+				}
+				.prose :global(.comparison-table tr.stage-cont::before),
+				.prose :global(.comparison-table tr.stage-cont::after),
+				.prose :global(.comparison-table tr.stage-first:has(+ tr.stage-cont)::after) {
+					display: none;
+				}
+				.prose :global(.comparison-table tbody.phase) {
+					margin-bottom: 1.2em;
+					padding-left: 0.75em;
+				}
+				.prose :global(.comparison-table tbody.phase tr.stage-cont),
+				.prose :global(.comparison-table tbody.phase tr.stage-first:has(+ tr.stage-cont)) {
+					border-left: 2px solid rgba(254, 168, 25, 0.45);
+				}
+			}
+			@media (min-width: 380px) and (max-width: 860px) {
+				.prose :global(.comparison-table tbody.phase tr[data-stage]) {
+					grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+					grid-template-areas:
+						"stage stage"
+						"comp comp"
+						"chg first"
+						"behav behav";
+				}
+			}
+			@media (max-width: 720px) {
+				main {
+					padding: 1em 0.85em 2em;
+				}
+				.prose {
+					width: 100%;
+					max-width: 100%;
+					padding: 0;
+				}
+				.hero-image img {
+					border-radius: 8px;
+				}
+				.title {
+					margin-bottom: 0.75em;
+					padding: 1.25em 0 0.75em;
+				}
+				.title h1 {
+					font-size: clamp(2rem, 10.5vw, 2.65rem);
+					line-height: 1.06;
+				}
+				.title h3 {
+					font-size: 1.05rem;
+					line-height: 1.3;
+				}
+				.prose :global(h2) {
+					font-size: 1.7rem;
+				}
+				.prose :global(h3) {
+					font-size: 1.4rem;
+				}
+				.prose :global(h4) {
+					font-size: 1.18rem;
+				}
+				.prose :global(p),
+				.prose :global(li) {
+					line-height: 1.4;
+				}
+				.prose :global(ul),
+				.prose :global(ol) {
+					padding-inline-start: 1.35em;
+				}
+				.prose :global(blockquote) {
+					padding-left: 0.8em;
+				}
+				.prose :global(pre) {
+					width: calc(100% - 1px);
+					padding: 0.8em 0.7em;
+					font-size: 0.86em;
+				}
+				.prose :global(figure) {
+					margin: 1.35em 0;
+				}
+				.prose :global(figcaption) {
+					font-size: 0.88em;
+				}
+				.prose :global(.stage-transition) {
+					margin-top: 2em;
+				}
+				.prose :global(.component-header-table) {
+					font-size: 0.9em;
+				}
+				.prose :global(.component-header-table th),
+				.prose :global(.component-header-table td) {
+					padding: 0.48em 0.55em;
+				}
+				.prose :global(.disclosure-timeline li) {
+					grid-template-columns: minmax(0, 1fr);
+					padding: 0 0 1em 1.6em;
+				}
+				.prose :global(.disclosure-timeline li::before) {
+					left: 4px;
+					top: 0.4em;
+				}
+				.prose :global(.disclosure-timeline li::after) {
+					left: 0;
+					top: 0.4em;
+				}
+				.prose :global(.disclosure-timeline time) {
+					margin-bottom: 0.15em;
+					text-align: left;
+				}
+			}
 		</style>
 	</head>
 
 	<body>
 		<Header />
 		<main>
+			{exploitNavigation && <ExploitNavigator />}
 			<article>
 				<div class="hero-image">
 					{heroImage && <img width={720} height={360} src={heroImage} alt="" />}
@@ -74,10 +664,31 @@ const { title, description, author, pubDate, updatedDate, heroImage } = Astro.pr
 							}
 						</div>
 						<h1>{title}</h1>
-						<h3> by {author}</h3>
+						<h3 class="author-line">
+							<span>by {authorUrl ? <a href={authorUrl}>{author}</a> : author}</span>
+							{(authorXUrl || authorLinkedInUrl) && (
+								<span class="author-socials" aria-label="Author profiles">
+									{authorXUrl && (
+										<a href={authorXUrl} target="_blank" rel="noopener noreferrer" aria-label={`${author} on X`}>
+											<svg viewBox="0 0 24 24" aria-hidden="true">
+												<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.967 6.817H1.68l7.73-8.835L1.254 2.25h6.826l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z" />
+											</svg>
+										</a>
+									)}
+									{authorLinkedInUrl && (
+										<a href={authorLinkedInUrl} target="_blank" rel="noopener noreferrer" aria-label={`${author} on LinkedIn`}>
+											<svg viewBox="0 0 24 24" aria-hidden="true">
+												<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.447-2.136 2.94v5.666H9.351V9h3.414v1.561h.047c.475-.9 1.637-1.85 3.37-1.85 3.602 0 4.267 2.371 4.267 5.456v6.285ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003Z" />
+											</svg>
+										</a>
+									)}
+								</span>
+							)}
+						</h3>
 						<hr />
 					</div>
 					<slot />
+					{exploitNavigation && <AnimatedExploitChain />}
 				</div>
 			</article>
 		</main>

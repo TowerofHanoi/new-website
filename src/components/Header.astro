@@ -78,6 +78,27 @@ import { SITE_TITLE } from '../consts';
 		display: flex;
 	}
 	@media (max-width: 720px) {
+		header {
+			padding: 0 0.65em;
+		}
+		nav > a:first-child {
+			flex: 0 0 auto;
+		}
+		nav > a:first-child img {
+			width: 42px;
+			height: 42px;
+		}
+		.internal-links {
+			display: flex;
+			flex: 1 1 auto;
+			justify-content: flex-end;
+			min-width: 0;
+		}
+		.internal-links a {
+			padding: 0.9em 0.32em;
+			font-size: 0.9em;
+			white-space: nowrap;
+		}
 		.social-links {
 			display: none;
 		}

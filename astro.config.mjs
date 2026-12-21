@@ -6,6 +6,7 @@ import { remarkAlert } from "remark-github-blockquote-alert";
 import sitemap from '@astrojs/sitemap';
 
 import metaTags from 'astro-meta-tags';
+import rehypeSectionNumbers from './src/plugins/rehype-section-numbers.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -16,5 +17,6 @@ export default defineConfig({
           theme: 'vitesse-dark',
         },
         remarkPlugins: [remarkAlert],
+        rehypePlugins: [rehypeSectionNumbers],
       },
 });

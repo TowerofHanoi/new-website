@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 372" width="1100" height="372" role="img" aria-labelledby="t d">
+<title id="t">Two-stage control-flow hijack from the corrupted operator-state object to dlopen()</title>
+<desc id="d">Bottom row: neighbouring heap objects 0xb0 bytes apart. The first is the corrupted STRING_PROJECTION operator-state object; x0 holds its base, object + 0x000, as the implicit this argument, and its first field is the overwritten vtable pointer. The second, at object + 0x0b0, is a neighbouring object. The third, at object + 0x160, is the selected retained Scheme string, whose field at +0x10 holds the pathname /proc/self/fd/n (object + 0x170) and whose field at +0x28 holds the dlopen-wrapper address (object + 0x188). Top row: the normal virtual call, vtable[4](x0), goes from the vtable pointer to an existing vtable in libgoogle3.so, whose entry 4 is a gadget. The gadget loads its target from object + 0x188, sets x0 to object + 0x170 and tail-calls the target: a second indirect call into the dlopen wrapper, which sets x1 to RTLD_LAZY and calls dlopen, loading native-payload.bin, the attacker AArch64 ELF.</desc>
+<defs><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fea819"/></marker><marker id="arrM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a8a8a8"/></marker></defs>
+<rect x="0.0" y="0.0" width="1100.0" height="372.0" rx="0" fill="#171717" stroke="none" stroke-width="1"/>
+<text x="150.0" y="42.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="600">existing vtable</text>
+<text x="150.0" y="58.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal">in libgoogle3.so</text>
+<rect x="150.0" y="70.0" width="110.0" height="26.0" rx="0" fill="#1d1d1d" stroke="#3a3a3a" stroke-width="1"/>
+<text x="162.0" y="88.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal">[0]</text>
+<text x="198.0" y="88.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal">...</text>
+<rect x="150.0" y="96.0" width="110.0" height="26.0" rx="0" fill="#1d1d1d" stroke="#3a3a3a" stroke-width="1"/>
+<text x="162.0" y="114.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal">[1]</text>
+<text x="198.0" y="114.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal">...</text>
+<rect x="150.0" y="122.0" width="110.0" height="26.0" rx="0" fill="#1d1d1d" stroke="#3a3a3a" stroke-width="1"/>
+<text x="162.0" y="140.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal">[2]</text>
+<text x="198.0" y="140.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal">...</text>
+<rect x="150.0" y="148.0" width="110.0" height="26.0" rx="0" fill="#1d1d1d" stroke="#3a3a3a" stroke-width="1"/>
+<text x="162.0" y="166.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal">[3]</text>
+<text x="198.0" y="166.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal">...</text>
+<rect x="150.0" y="174.0" width="110.0" height="26.0" rx="0" fill="#1d1d1d" stroke="#fea819" stroke-width="1.6"/>
+<text x="162.0" y="192.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#fea819" text-anchor="start" font-weight="600">[4]</text>
+<text x="320.0" y="58.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#e9e9e9" text-anchor="start" font-weight="600">gadget</text>
+<text x="590.0" y="58.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#a8a8a8" text-anchor="end" font-weight="normal">libgoogle3+0xfaaebc</text>
+<rect x="320.0" y="70.0" width="270.0" height="130.0" rx="4" fill="#1d1d1d" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="336.0" y="96.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13" fill="#a8a8a8" text-anchor="start" font-weight="normal">// x0 = object base</text>
+<text x="336.0" y="126.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13" fill="#e9e9e9" text-anchor="start" font-weight="normal">target = [object + 0x188]</text>
+<text x="336.0" y="154.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13" fill="#e9e9e9" text-anchor="start" font-weight="normal">x0 = object + 0x170</text>
+<text x="336.0" y="182.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13" fill="#fea819" text-anchor="start" font-weight="600">tail-call target</text>
+<path d="M260,187.0 H316" fill="none" stroke="#fea819" stroke-width="1.6" marker-end="url(#arrA)"/>
+<text x="680.0" y="58.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#e9e9e9" text-anchor="start" font-weight="600">dlopen wrapper</text>
+<rect x="680.0" y="70.0" width="170.0" height="130.0" rx="4" fill="#1d1d1d" stroke="#a8a8a8" stroke-width="1.5"/>
+<text x="694.0" y="96.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13" fill="#a8a8a8" text-anchor="start" font-weight="normal">// x0 = pathname</text>
+<text x="694.0" y="126.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13" fill="#e9e9e9" text-anchor="start" font-weight="normal">x1 = RTLD_LAZY</text>
+<text x="694.0" y="154.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13" fill="#e9e9e9" text-anchor="start" font-weight="600">dlopen(x0, x1)</text>
+<path d="M590,178 H676" fill="none" stroke="#fea819" stroke-width="1.6" marker-end="url(#arrA)"/>
+<path d="M900,70 H1042 L1060,88 V200 H900 Z" fill="#1d1d1d" stroke="#fea819" stroke-width="1.6"/>
+<path d="M1042,70 V88 H1060" fill="none" stroke="#fea819" stroke-width="1.6"/>
+<text x="980.0" y="128.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#e9e9e9" text-anchor="middle" font-weight="normal">native-payload.bin</text>
+<text x="980.0" y="150.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#fea819" text-anchor="middle" font-weight="600">AArch64 ELF</text>
+<path d="M850,150 H896" fill="none" stroke="#a8a8a8" stroke-width="1.4" marker-end="url(#arrM)"/>
+<rect x="30.0" y="256.0" width="232.0" height="46.0" rx="5" fill="#1d1d1d" stroke="#e9e9e9" stroke-width="2"/>
+<rect x="36.0" y="262.0" width="110.0" height="34.0" rx="3" fill="#fea819" stroke="none" stroke-width="1"/>
+<text x="91.0" y="284.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#171717" text-anchor="middle" font-weight="600">vtable pointer</text>
+<text x="207.0" y="284.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13" fill="#a8a8a8" text-anchor="middle" font-weight="normal">...</text>
+<text x="30.0" y="320.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#e9e9e9" text-anchor="start" font-weight="600">corrupted STRING_PROJECTION</text>
+<text x="30.0" y="336.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#e9e9e9" text-anchor="start" font-weight="600">operator-state object</text>
+<text x="30.0" y="354.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#e9e9e9" text-anchor="start" font-weight="normal">x0 = object (this)</text>
+<path d="M70,260 V83.0 H146" fill="none" stroke="#fea819" stroke-width="1.6" marker-end="url(#arrA)"/>
+<text x="78.0" y="244.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="normal">vtable[4](x0)</text>
+<rect x="274.0" y="256.0" width="150.0" height="46.0" rx="5" fill="#1d1d1d" stroke="#a8a8a8" stroke-width="1.2"/>
+<text x="349.0" y="284.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13" fill="#a8a8a8" text-anchor="middle" font-weight="normal">...</text>
+<text x="349.0" y="320.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal">object + 0x0b0</text>
+<rect x="458.0" y="260.0" width="172.0" height="38.0" rx="3" fill="#fea819" stroke="none" stroke-width="1"/>
+<text x="544.0" y="276.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="13" fill="#171717" text-anchor="middle" font-weight="600">/proc/self/fd/&lt;n&gt;\0</text>
+<text x="544.0" y="292.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#171717" text-anchor="middle" font-weight="normal">+0x10 = object + 0x170</text>
+<rect x="652.0" y="260.0" width="172.0" height="38.0" rx="3" fill="#fea819" stroke="none" stroke-width="1"/>
+<text x="738.0" y="276.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#171717" text-anchor="middle" font-weight="600">dlopen-wrapper address</text>
+<text x="738.0" y="292.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#171717" text-anchor="middle" font-weight="normal">+0x28 = object + 0x188</text>
+<text x="447.0" y="284.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal">..</text>
+<text x="641.0" y="284.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal">..</text>
+<text x="835.0" y="284.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#a8a8a8" text-anchor="middle" font-weight="normal">..</text>
+<rect x="436.0" y="256.0" width="410.0" height="46.0" rx="5" fill="none" stroke="#e9e9e9" stroke-width="2"/>
+<text x="641.0" y="320.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="12" fill="#e9e9e9" text-anchor="middle" font-weight="600">selected retained Scheme string</text>
+<text x="641.0" y="336.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#e9e9e9" text-anchor="middle" font-weight="normal">object + 0x160</text>
+<text x="862.0" y="284.0" font-family="'Inter','DejaVu Sans',sans-serif" font-size="13" fill="#a8a8a8" text-anchor="start" font-weight="normal">...</text>
+<path d="M544.0,258 V150 H492.2" fill="none" stroke="#fea819" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrA)"/>
+<text x="536.0" y="226.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#fea819" text-anchor="end" font-weight="normal">argument in x0</text>
+<path d="M738.0,258 V232 H572 V122 H537.0" fill="none" stroke="#fea819" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrA)"/>
+<text x="586.0" y="226.0" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="12" fill="#fea819" text-anchor="start" font-weight="normal">call target</text>
+</svg>

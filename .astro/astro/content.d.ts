@@ -434,6 +434,13 @@ declare module 'astro:content' {
   collection: "writeups";
   data: InferEntrySchema<"writeups">
 } & { render(): Render[".md"] };
+"google-messages-rcs-rce.md": {
+	id: "google-messages-rcs-rce.md";
+  slug: "google-messages-rcs-rce";
+  body: string;
+  collection: "writeups";
+  data: InferEntrySchema<"writeups">
+} & { render(): Render[".md"] };
 };
 
 	};
