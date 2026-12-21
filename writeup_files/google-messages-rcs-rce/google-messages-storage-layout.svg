@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 426" width="480" height="426" role="img" aria-labelledby="t d">
+<title id="t">Google Messages app-private storage</title>
+<desc id="d">A locked folder marked with a chat glyph represents the Google Messages app-private directory, com.google.android.apps.messaging/. It contains files/ and shared_prefs/. files/ contains rcs_attachments/ and datadownload/shared/public/, for MDD components. shared_prefs/ contains name.xml, the preferences, and name.xml.bak, a temporary backup.</desc>
+<rect width="480" height="426" fill="#171717"/>
+<path d="M24,30 v-4 a5,5 0 0 1 5,-5 h18 l7,7 h33 a5,5 0 0 1 5,5 v40 a5,5 0 0 1 -5,5 h-58 a5,5 0 0 1 -5,-5 z" fill="#1f1d18" stroke="#fea819" stroke-width="2" stroke-linejoin="round"/>
+<path d="M25,36 h66" stroke="#fea819" stroke-opacity=".45" stroke-width="1.2"/>
+<path d="M41.0,45 h30 a5,5 0 0 1 5,5 v12 a5,5 0 0 1 -5,5 h-17 l-8,6 v-6 h-5 a5,5 0 0 1 -5,-5 v-12 a5,5 0 0 1 5,-5 z" fill="none" stroke="#fea819" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="48.0" cy="56" r="2" fill="#fea819"/>
+<circle cx="56.0" cy="56" r="2" fill="#fea819"/>
+<circle cx="64.0" cy="56" r="2" fill="#fea819"/>
+<circle cx="94" cy="72" r="14" fill="#171717" stroke="#fea819" stroke-width="1.8"/>
+<rect x="87.5" y="69" width="13" height="10" rx="2" fill="#fea819"/>
+<path d="M90,69 v-3 a4,4 0 0 1 8,0 v3" fill="none" stroke="#fea819" stroke-width="1.8"/>
+<text x="120" y="56" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="16" fill="#fea819" font-weight="bold" text-anchor="start">com.google.android.apps.messaging/</text>
+<path d="M46,80 L46,310 Q46,316 52,316 L59,316" fill="none" stroke="#555555" stroke-width="1.5"/>
+<path d="M74,128 L74,190 Q74,196 80,196 L85,196" fill="none" stroke="#555555" stroke-width="1.5"/>
+<path d="M100,208 L100,230 Q100,236 106,236 L111,236" fill="none" stroke="#555555" stroke-width="1.5"/>
+<path d="M126,248 L126,270 Q126,276 132,276 L137,276" fill="none" stroke="#555555" stroke-width="1.5"/>
+<path d="M74,328 L74,390 Q74,396 80,396 L85,396" fill="none" stroke="#555555" stroke-width="1.5"/>
+<path d="M46,116 L59,116" fill="none" stroke="#555555" stroke-width="1.5"/>
+<path d="M74,156 L85,156" fill="none" stroke="#555555" stroke-width="1.5"/>
+<path d="M74,356 L85,356" fill="none" stroke="#555555" stroke-width="1.5"/>
+<path d="M64,110.5 l0,-1 a2,2 0 0 1 2,-2 l6,0 l3,3 l9,0 a2,2 0 0 1 2,2 l0,12 a2,2 0 0 1 -2,2 l-18,0 a2,2 0 0 1 -2,-2 z" fill="none" stroke="#fea819" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="94" y="121.5" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="16" fill="#fea819" font-weight="bold" text-anchor="start">files/</text>
+<path d="M90,150.5 l0,-1 a2,2 0 0 1 2,-2 l6,0 l3,3 l9,0 a2,2 0 0 1 2,2 l0,12 a2,2 0 0 1 -2,2 l-18,0 a2,2 0 0 1 -2,-2 z" fill="none" stroke="#a8a8a8" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="120" y="161.5" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="16" fill="#f2f2f2" font-weight="normal" text-anchor="start">rcs_attachments/</text>
+<path d="M90,190.5 l0,-1 a2,2 0 0 1 2,-2 l6,0 l3,3 l9,0 a2,2 0 0 1 2,2 l0,12 a2,2 0 0 1 -2,2 l-18,0 a2,2 0 0 1 -2,-2 z" fill="none" stroke="#a8a8a8" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="120" y="201.5" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="16" fill="#f2f2f2" font-weight="normal" text-anchor="start">datadownload/</text>
+<path d="M116,230.5 l0,-1 a2,2 0 0 1 2,-2 l6,0 l3,3 l9,0 a2,2 0 0 1 2,2 l0,12 a2,2 0 0 1 -2,2 l-18,0 a2,2 0 0 1 -2,-2 z" fill="none" stroke="#a8a8a8" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="146" y="241.5" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="16" fill="#f2f2f2" font-weight="normal" text-anchor="start">shared/</text>
+<path d="M142,270.5 l0,-1 a2,2 0 0 1 2,-2 l6,0 l3,3 l9,0 a2,2 0 0 1 2,2 l0,12 a2,2 0 0 1 -2,2 l-18,0 a2,2 0 0 1 -2,-2 z" fill="none" stroke="#a8a8a8" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="172" y="281.5" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="16" fill="#f2f2f2" font-weight="normal" text-anchor="start">public/</text>
+<text x="255.2" y="281" font-family="'Inter','DejaVu Sans',sans-serif" font-size="14" fill="#a8a8a8" font-weight="normal" text-anchor="start">MDD components</text>
+<path d="M64,310.5 l0,-1 a2,2 0 0 1 2,-2 l6,0 l3,3 l9,0 a2,2 0 0 1 2,2 l0,12 a2,2 0 0 1 -2,2 l-18,0 a2,2 0 0 1 -2,-2 z" fill="none" stroke="#fea819" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="94" y="321.5" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="16" fill="#fea819" font-weight="bold" text-anchor="start">shared_prefs/</text>
+<path d="M93,346 l11,0 l5,5 l0,15 l-16,0 z" fill="none" stroke="#a8a8a8" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M104,346 l0,5 l5,0" fill="none" stroke="#a8a8a8" stroke-width="1.3"/>
+<text x="120" y="361.5" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="16" fill="#f2f2f2" font-weight="normal" text-anchor="start">&lt;name&gt;.xml</text>
+<text x="232.0" y="361" font-family="'Inter','DejaVu Sans',sans-serif" font-size="14" fill="#a8a8a8" font-weight="normal" text-anchor="start">preferences</text>
+<path d="M93,386 l11,0 l5,5 l0,15 l-16,0 z" fill="none" stroke="#a8a8a8" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M104,386 l0,5 l5,0" fill="none" stroke="#a8a8a8" stroke-width="1.3"/>
+<text x="120" y="401.5" font-family="'JetBrains Mono','DejaVu Sans Mono',monospace" font-size="16" fill="#f2f2f2" font-weight="normal" text-anchor="start">&lt;name&gt;.xml.bak</text>
+<text x="270.4" y="401" font-family="'Inter','DejaVu Sans',sans-serif" font-size="14" fill="#a8a8a8" font-weight="normal" text-anchor="start">temporary backup</text>
+</svg>
