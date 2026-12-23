@@ -222,6 +222,8 @@ The attack hijacks the normal destination-classification flow described in [Sect
 
 ## P1 - Plant files via an RCS filename path traversal
 
+> **Disclosure note:** According to Google (see the screenshot in the [disclosure timeline](#disclosure-timeline)), this vector was already known internally ("internally" meaning through an internal report, not a submission by an external researcher). As far as I know, all other vulnerabilities and the exploit chain described in this post were novel.
+
 The first vulnerability, which also serves as the entry point of the remote code execution (RCE) chain, is a path traversal in how Google Messages builds the local path for an incoming attachment. The receiver combines its own attachment directory, `files/rcs_attachments`, with the `<file-name>` from the sender's XML, and interprets that untrusted value as a path rather than as a simple filename. A `<file-name>` starting with `../` therefore makes Google Messages create a new file outside the attachment directory, elsewhere in storage it can write to, filled with the attachment bytes supplied by the remote sender.
 
 ### Root cause
